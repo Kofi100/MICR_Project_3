@@ -1,0 +1,247 @@
+﻿@model CurrencyDTO;
+@using BusinessLogic;
+@inject IHttpContextAccessor HttpContextAccessor;
+@{
+	ViewData["Title"] = "Currency";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+
+	var loginUser = HttpContextAccessor.HttpContext?.Session?.GetObject<LoginUserDetails>("UserProfile");
+	var userSignedIn = loginUser?.MyProfile?.Id;
+}
+
+@section PageHeader {
+	<div class="page-header">
+		<div class="page-header-left d-flex align-items-center">
+			<div class="page-header-title">
+				<h5 class="m-b-10">Settings</h5>
+			</div>
+			<ul class="breadcrumb">
+				<li class="breadcrumb-item">Currency</li>
+			</ul>
+		</div>
+		<div class="page-header-right ms-auto">
+			<div class="page-header-right-items">
+				<div class="d-flex align-items-center gap-2 page-header-right-items-wrapper">
+					<a asp-action="Index" asp-controller="Home" class="btn btn-light">
+						<i class="feather-arrow-left me-2"></i>
+						<span>Back to Dashboard</span>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+}
+
+<!-- Currency Table -->
+<div class="col-lg-12">
+	<div class="card stretch stretch-full">
+		<div class="card-header d-flex align-items-center justify-content-between">
+			<h5 class="card-title">Currency List</h5>
+			<div class="d-flex gap-2">
+				<button type="button" class="btn btn-sm btn-light-primary" id="refreshTableBtn">
+					<i class="feather-refresh-cw me-2"></i>
+					<span>Refresh Table</span>
+				</button>
+				<button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addCurrency">
+					<i class="feather-plus me-2"></i>
+					<span>Add Currency</span>
+				</button>
+			</div>
+		</div>
+		<div class="card-body p-0">
+			<div class="table-responsive">
+				<table id="currencyList" class="table table-hover">
+					<thead>
+						<tr>
+							<th class="text-md-start">Code</th>
+							<th class="text-md-start">Name</th>
+							<th class="text-md-start">Symbol</th>
+							<th class="text-md-start">Status</th>
+							<th class="text-md-start">Actions</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr class="empty-state">
+							<td colspan="5" class="text-center py-4">
+								<div class="text-muted">
+									<i class="feather-dollar-sign display-1"></i>
+									<p>No currency found. Add a new currency above.</p>
+								</div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section Modals {
+	<!--! ================================================================ !-->
+	<!--! BEGIN: Modal Add Currency !-->
+	<!--! ================================================================ !-->
+	<div class="modal fade" id="addCurrency" aria-hidden="true" role="dialog">
+		<div class="modal-dialog modal-dialog-scrollable modal-dialog-centered" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title text-center w-100">Currency</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<div class="notes-box">
+						<div class="notes-content">
+							<form id="frmCurrency" method="post" data-parsley-validate="">
+								<div class="row">
+									<input type="hidden" id="txtId" name="Id">
+									<input type="hidden" id="txtCreatedUser" name="CreatedByUserID" value="@userSignedIn">
+									<div class="col-md-12 mb-3">
+										<div class="title">
+											<label class="form-label">Code:</label>
+											<input type="text"
+												   id="txtCode"
+												   name="Code"
+												   class="form-control"
+												   placeholder="Code"
+												   required
+												   data-parsley-required-message="Please enter a code for the currency."
+												   data-parsley-errors-container="#txtCodeError" />
+											<div id="txtCodeError" class="invalid-feedback d-block" style="display:none;"></div>
+										</div>
+									</div>
+									<div class="col-md-12 mb-3">
+										<div class="title">
+											<label class="form-label">Name:</label>
+											<input type="text"
+												   id="txtName"
+												   name="Name"
+												   class="form-control"
+												   placeholder="Name"
+												   required
+												   data-parsley-required-message="Please enter a name for the currency."
+												   data-parsley-errors-container="#txtNameError" />
+											<div id="txtNameError" class="invalid-feedback d-block" style="display:none;"></div>
+										</div>
+									</div>
+									<div class="col-md-12 mb-3">
+										<div class="title">
+											<label class="form-label">Symbol:</label>
+											<input type="text"
+												   id="txtSymbol"
+												   name="Symbol"
+												   class="form-control"
+												   placeholder="Symbol"
+												   required
+												   data-parsley-required-message="Please enter a symbol for the currency."
+												   data-parsley-errors-container="#txtSymbolError" />
+											<div id="txtSymbolError" class="invalid-feedback d-block" style="display:none;"></div>
+										</div>
+									</div>
+									<div class="col-md-12 mb-3">
+										<div class="title">
+											<label class="form-label">IsActive Status:</label>
+											<select id="txtIsActive"
+													name="IsActive"
+													class="form-control"
+													data-select2-selector="status"
+													required
+													data-parsley-required-message="Please select a status."
+													data-parsley-errors-container="#txtIsActiveError">
+												<option value="">Select status</option>
+												@foreach (var item in Model.Currencies)
+												{
+													<option value="@item.Id" data-bg="@item.Colour">@item.Name</option>
+												}
+											</select>
+											<div id="txtIsActiveError" class="invalid-feedback d-block" style="display:none;"></div>
+										</div>
+									</div>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<div class="d-flex gap-2 justify-content-center w-100">
+						<button type="submit" id="btn-save" class="btn btn-success">
+							<i class="feather-save me-2"></i>
+							<span>Create</span>
+						</button>
+						<button type="submit" id="btn-update" class="btn btn-primary" style="display:none;">
+							<i class="feather-edit me-2"></i>
+							<span>Update</span>
+						</button>
+						<button type="button" id="btn-clear" class="btn btn-warning">
+							<i class="feather-refresh-cw me-2"></i>
+							<span>Reset</span>
+						</button>
+						<button type="button" id="btn-close" class="btn btn-light" data-bs-dismiss="modal">
+							<i class="feather-x-circle me-2"></i>
+							<span>Close</span>
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--! ================================================================ !-->
+	<!--! END: Modal Add Currency !-->
+	<!--! ================================================================ !-->
+	<!--! ================================================================ !-->
+	<!--! BEGIN: Modal View Currency !-->
+	<!--! ================================================================ !-->
+	<div class="modal fade" id="view-currency" aria-hidden="true" role="dialog">
+		<div class="modal-dialog modal-dialog-scrollable modal-dialog-centered" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title text-center w-100">View Currency</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<div class="row">
+						<div class="col-md-12 mb-3">
+							<label class="form-label fw-bold">Code:</label>
+							<input type="text" id="viewCode" class="form-control" readonly />
+						</div>
+						<div class="col-md-12 mb-3">
+							<label class="form-label fw-bold">Name:</label>
+							<input type="text" id="viewName" class="form-control" readonly />
+						</div>
+						<div class="col-md-12 mb-3">
+							<label class="form-label fw-bold">Symbol:</label>
+							<input type="text" id="viewSymbol" class="form-control" readonly />
+						</div>
+						<div class="col-md-12 mb-3">
+							<label class="form-label fw-bold">Status:</label>
+							<input type="text" id="viewIsActive" class="form-control" readonly />
+						</div>
+						<div class="col-md-12 mb-3">
+							<label class="form-label fw-bold">Created By:</label>
+							<input type="text" id="viewCreatedBy" class="form-control" readonly />
+						</div>
+						<div class="col-md-12 mb-3">
+							<label class="form-label fw-bold">Date Created:</label>
+							<input type="text" id="viewDateCreated" class="form-control" readonly />
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<div class="d-flex gap-2 justify-content-center w-100">
+						<button type="button" class="btn btn-light" data-bs-dismiss="modal">
+							<i class="feather-x-circle me-2"></i>
+							<span>Close</span>
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--! ================================================================ !-->
+	<!--! END: Modal View Currency !-->
+	<!--! ================================================================ !-->
+	@await Html.PartialAsync("_DeleteReasonModal");
+}
+
+@section Scripts {
+	<script src="~/Content/view_js/Currency.js" asp-append-version="true"></script>
+	<script src="~/Content/assets/js/customSweetAlert.js" asp-append-version="true"></script>
+}

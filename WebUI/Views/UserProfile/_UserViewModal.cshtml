@@ -1,0 +1,90 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@* @model Domain.UserProfile // Or your specific Detail ViewModel *@
+
+<div class="modal fade" id="viewUserModal" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog modal-lg modal-dialog-centered">
+		<div class="modal-content shadow-lg border-0">
+			<div class="modal-header bg-light">
+				<h5 class="modal-title">
+					<i class="feather-user me-2"></i> View User Profile Details
+				</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+
+			<div class="modal-body">
+				<h6 class="fw-bold mb-3 text-primary text-uppercase small">Personal Information</h6>
+				<div class="row mb-4">
+					<div class="col-md-12 mb-3">
+						<label class="form-label text-muted small">Full Name</label>
+						<input type="text" class="form-control fw-bold" id="txtFullName" readonly />
+					</div>
+					<div class="col-md-4 mb-3">
+						<label class="form-label text-muted small">First Name</label>
+						<input type="text" class="form-control" id="txtFirstname" readonly />
+					</div>
+					<div class="col-md-4 mb-3">
+						<label class="form-label text-muted small">Surname</label>
+						<input type="text" class="form-control" id="txtSurname" readonly />
+					</div>
+					<div class="col-md-4 mb-3">
+						<label class="form-label text-muted small">Other Name</label>
+						<input type="text" class="form-control" id="txtOthername" readonly />
+					</div>
+					<div class="col-md-12 mb-3">
+						<label class="form-label text-muted small">Email Address</label>
+						<input type="text" class="form-control" id="txtEmailAddress" readonly />
+					</div>
+
+				</div>
+
+				<h6 class="fw-bold mb-3 text-primary text-uppercase small">Account & Bank Details</h6>
+				<div class="row mb-4">
+					<div class="col-md-6 mb-3">
+						<label class="form-label text-muted small">Username</label>
+						<input type="text" class="form-control" id="txtUsername" readonly />
+					</div>
+					<div class="col-md-6 mb-3">
+						<label class="form-label text-muted small">Account Status</label>
+						<input type="text" class="form-control" id="txtStatus" readonly />
+
+
+					</div>
+					<div class="col-md-6 mb-3">
+						<label class="form-label text-muted small">Assigned Bank</label>
+						<input type="text" class="form-control" id="txtBankName" readonly />
+					</div>
+					<div class="col-md-6 mb-3">
+						<label class="form-label text-muted small">Assigned Branch</label>
+						<input type="text" class="form-control" id="txtBranchName" readonly />
+					</div>
+				</div>
+
+				<h6 class="fw-bold mb-3 text-primary text-uppercase small">Audit & Security Info</h6>
+				<div class="row">
+					<div class="col-md-4 mb-3">
+						<label class="form-label text-muted small">Created Date</label>
+						<input class="form-control" id="txtCreatedDate" readonly />
+					</div>
+					<div class="col-md-4 mb-3">
+						<label class="form-label text-muted small">Last Password Update</label>
+						<input class="form-control" id="txtLast_Password_Update_Date" readonly />
+					</div>
+					<div class="col-md-4 mb-3">
+						<label class="form-label text-muted small">Approval Date</label>
+						<input class="form-control" id="txtApprovedDate" readonly />
+					</div>
+				</div>
+			</div>
+
+			<div class="modal-footer d-flex gap-2 justify-content-center w-100">
+				<button type="button" class="btn btn-light " data-bs-dismiss="modal">
+					<i class="feather-x me-2"></i>Close
+				</button>
+			</div>
+		</div>
+	</div>
+</div>

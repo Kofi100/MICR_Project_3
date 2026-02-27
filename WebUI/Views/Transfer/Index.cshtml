@@ -1,0 +1,147 @@
+﻿@model UserTransferDTO
+@using BusinessLogic;
+@inject IHttpContextAccessor HttpContextAccessor;
+@{
+	ViewData["Title"] = "User Transfer";
+	var loginUser = HttpContextAccessor.HttpContext?.Session?.GetObject<LoginUserDetails>("UserProfile");
+	var userSignedIn = loginUser?.MyProfile?.Id;
+}
+
+@section PageHeader {
+	<div class="page-header">
+		<div class="page-header-left d-flex align-items-center">
+			<div class="page-header-title">
+				<h5 class="m-b-10">Settings</h5>
+			</div>
+			<ul class="breadcrumb">
+				<li class="breadcrumb-item">
+					<a asp-action="Index" asp-controller="Home">Dashboard</a>
+				</li>
+				<li class="breadcrumb-item">User Transfer</li>
+			</ul>
+		</div>
+		<div class="page-header-right ms-auto">
+			<div class="page-header-right-items">
+				<div class="d-flex align-items-center gap-2 page-header-right-items-wrapper">
+					<a asp-action="Index" asp-controller="Home" class="btn btn-light">
+						<i class="feather-arrow-left me-2"></i>
+						<span>Back to Dashboard</span>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+}
+
+<div class="col-lg-12">
+	<div class="card stretch stretch-full">
+		<div class="card-header">
+			<h5 class="card-title">Transfer User to Different Branch</h5>
+		</div>
+
+		<div class="card-body">
+			<form id="frmUserTransfer" method="post" data-parsley-validate="">
+				@Html.AntiForgeryToken()
+				<input type="hidden" id="txtUserId" name="UserId" />
+				<input type="hidden" id="txtCurrentBankId" name="CurrentBankId" />
+
+				<div class="card-body p-0">
+					<div class="row align-items-center">
+						<div class="col-md-7 mb-4">
+							<label for="ddlUser" class="form-label">Select User to Transfer <span class="text-danger">*</span></label>
+							<select class="form-control"
+									id="ddlUser"
+									name="User"
+									required
+									data-parsley-required-message="Please select a user."
+									data-parsley-errors-container="#ddlUserError">
+								<option value="">-- Select User --</option>
+								@if (Model != null && Model.Users != null)
+								{
+									@foreach (var user in Model.Users)
+									{
+										<option value="@user.Id">@user.Name</option>
+									}
+								}
+							</select>
+							<div id="ddlUserError" class="invalid-feedback d-block" style="display:none;"></div>
+						</div>
+
+						<div class="col-md-2 mb-4">
+							<label class="form-label">&nbsp;</label>
+							<button type="button" class="btn btn-primary w-100" id="btnSearch">
+								<i class="feather-search me-2"></i> Search
+							</button>
+						</div>
+
+						<div class="col-md-3 mb-4">
+							<label class="form-label">&nbsp;</label>
+							<button type="button" class="btn btn-primary w-100" id="btnRefresh">
+								<i class="feather-refresh-cw me-2"></i> Refresh
+							</button>
+						</div>
+
+						<div class="col-md-6 mb-4">
+							<label for="txtFullName" class="form-label">Full Name <span class="text-danger">*</span></label>
+							<input type="text"
+								   id="txtFullName"
+								   name="FullName"
+								   class="form-control"
+								   placeholder="Full name will appear here"
+								   readonly />
+						</div>
+
+						<div class="col-md-6 mb-4">
+							<label for="txtCurrentBank" class="form-label">Bank <span class="text-danger">*</span></label>
+							<input type="text"
+								   id="txtCurrentBank"
+								   name="CurrentBank"
+								   class="form-control"
+								   placeholder="Current bank will appear here"
+								   readonly />
+						</div>
+
+						<div class="col-md-6 mb-4">
+							<label for="txtOldBranch" class="form-label">Current Branch <span class="text-danger">*</span></label>
+							<input type="text"
+								   id="txtOldBranch"
+								   name="OldBranch"
+								   class="form-control"
+								   placeholder="Current branch will appear here"
+								   readonly />
+						</div>
+
+						<div class="col-md-6 mb-4">
+							<label for="ddlNewBranch" class="form-label">New Branch <span class="text-danger">*</span></label>
+							<select id="ddlNewBranch"
+									name="NewBranchId"
+									class="form-control"
+									required
+									data-parsley-required-message="Please select a new branch."
+									data-parsley-errors-container="#ddlNewBranchError"
+									disabled>
+								<option value="">-- Select New Branch --</option>
+							</select>
+							<div id="ddlNewBranchError" class="invalid-feedback d-block" style="display:none;"></div>
+							<small class="text-muted">Only branches from different banks are shown.</small>
+						</div>
+					</div>
+				</div>
+
+				<div class="card-footer text-end d-flex gap-2 justify-content-center">
+					<button type="submit" class="btn btn-primary" id="btnTransfer" disabled>
+						<i class="feather-save me-2"></i> Transfer User
+					</button>
+					<button type="button" class="btn btn-light" id="btnReset">Reset</button>
+
+					<a asp-action="Index" asp-controller="Home" class="btn btn-light">Cancel</a>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script src="~/Content/view_js/Transfer.js" asp-append-version="true"></script>
+	<script src="~/Content/assets/js/customSweetAlert.js" asp-append-version="true"></script>
+}

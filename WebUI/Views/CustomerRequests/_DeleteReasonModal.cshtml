@@ -1,0 +1,29 @@
+<!--! Delete Reason Modal (Replicated from Supervisor DeclineReasonModal) !-->
+<div class="modal fade" id="deleteReasonModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">
+					<i class="feather-alert-circle text-danger me-2"></i>Delete Reason
+				</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<input type="hidden" id="deleteRequestId" />
+				<label class="form-label fw-semibold">
+					Reason for deleting <span class="text-danger">*</span>
+				</label>
+				<textarea class="form-control" id="deleteReasonText" rows="4" placeholder="Enter reason for deleting this request..." required></textarea>
+				<div class="invalid-feedback">Please provide a reason for deleting this request.</div>
+			</div>
+			<div class="modal-footer d-flex justify-content-center gap-2">
+				<button type="button" class="btn btn-light" data-bs-dismiss="modal">
+					<i class="feather-x me-2"></i>Cancel
+				</button>
+				<button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+					<i class="feather-trash me-2"></i>Confirm Delete
+				</button>
+			</div>
+		</div>
+	</div>
+</div>

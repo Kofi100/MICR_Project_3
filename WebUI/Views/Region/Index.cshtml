@@ -1,0 +1,217 @@
+﻿@using BusinessLogic;
+@inject IHttpContextAccessor HttpContextAccessor;
+
+@{
+	ViewData["Title"] = "Index";
+	var loginUser = HttpContextAccessor.HttpContext?.Session?.GetObject<LoginUserDetails>("UserProfile");
+	var userSignedIn = loginUser?.MyProfile?.Id;
+}
+
+@section PageHeader {
+	<div class="page-header">
+		<div class="page-header-left d-flex align-items-center">
+			<div class="page-header-title">
+				<h5 class="m-b-10">Settings</h5>
+			</div>
+			<ul class="breadcrumb">
+				<li class="breadcrumb-item">Region</li>
+			</ul>
+		</div>
+		<div class="page-header-right ms-auto">
+			<div class="page-header-right-items">
+				<div class="d-flex align-items-center gap-2 page-header-right-items-wrapper">
+					<a asp-action="#" asp-controller="#" class="btn btn-light">
+						<i class="feather-arrow-left me-2"></i>
+						<span>Back to Dashboard</span>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+}
+
+<!-- Render Body Start -->
+<div class="col-lg-12">
+	<div class="card stretch stretch-full">
+		<div class="card-header d-flex align-items-center justify-content-between">
+			<h5 class="card-title">Region List</h5>
+			<div class="d-flex gap-2">
+				<button type="button" class="btn btn-sm btn-light-primary" id="refreshTableBtn">
+					<i class="feather-refresh-cw me-2"></i>
+					<span>Refresh Table</span>
+				</button>
+				<button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#add-region">
+					<i class="feather-plus me-2"></i>
+					<span>Add Region</span>
+				</button>
+			</div>
+		</div>
+		<div class="card-body p-0">
+			<div class="table-responsive">
+				<table class="table table-hover" id="regionList">
+					<thead>
+						<tr>
+							<th>Name</th>
+							<th>Description</th>
+							<th class="text-end">Actions</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr class="single-item">
+							<td colspan="6" class="text-center py-4">
+								<div class="text-muted">
+									<i class="bi bi-building display-1"></i>
+									<p>No Region Found.</p>
+								</div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Render Body End -->
+@section Modals {
+	<!--! ================================================================ !-->
+	<!--! BEGIN: Modal Add Notes !-->
+	<!--! ================================================================  tabindex="-1" !-->
+	<div class="modal fade" id="add-region" aria-hidden="true" role="dialog">
+		<div class="modal-dialog modal-dialog-scrollable modal-dialog-centered" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title text-center w-100">Region</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<div class="notes-box">
+						<div class="notes-content">
+							<!-- added data-parsley-errors-container and custom message -->
+							<form id="frmRegion" method="post" data-parsley-validate="">
+								<div class="row">
+									<input type="hidden" id="txtId" name="Id">
+									<input type="hidden" id="txtCreatedUser" name="CreatedByUserID" value="@userSignedIn">
+									<div class="col-md-12 mb-3">
+										<div class="title">
+											<label class="form-label">Name:</label>
+											<input type="text"
+												   id="txtName"
+												   name="Name"
+												   class="form-control"
+												   placeholder="Name"
+												   required
+												   data-parsley-required-message="Please enter a name for the region."
+												   data-parsley-errors-container="#txtNameError" />
+											<div id="txtNameError" class="invalid-feedback d-block" style="display:none;"></div>
+										</div>
+									</div>
+									<div class="col-md-12">
+										<div class="description">
+											<label class="form-label">Description:</label>
+											<textarea id="txtDescription"
+												  name="Description"
+												  class="form-control"
+												  placeholder="Description"
+												  rows="5"
+												  required
+												  data-parsley-required-message="Please enter a description."
+												  data-parsley-errors-container="#txtDescError"></textarea>
+											<div id="txtDescError" class="invalid-feedback d-block" style="display:none;"></div>
+										</div>
+									</div>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<div class="d-flex gap-2 justify-content-center w-100">
+						<button type="submit" id="btn-save" class="btn btn-success">
+							<i class="feather-save me-2"></i>
+							<span>Create</span>
+						</button>
+						<button type="submit" id="btn-update" class="btn btn-primary" style="display:none;">
+							<i class="feather-edit me-2"></i>
+							<span>Update</span>
+						</button>
+						<button type="button" id="btn-clear" class="btn btn-warning">
+							<i class="feather-refresh-cw me-2"></i>
+							<span>Reset</span>
+						</button>
+						<button type="button" id="btn-close" class="btn btn-light" data-bs-dismiss="modal">
+							<i class="feather-x-circle me-2"></i>
+							<span>Close</span>
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--! ================================================================ !-->
+	<!--! END: Modal Add Notes !-->
+	<!--! ================================================================ !-->
+	<!--! ================================================================ !-->
+	<!--! BEGIN: Modal View Status !-->
+	<!--! ================================================================ !-->
+	<div class="modal fade" id="view-region" aria-hidden="true" role="dialog">
+		<div class="modal-dialog modal-dialog-scrollable modal-dialog-centered" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title text-center w-100">View Region</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<div class="notes-box">
+						<div class="notes-content">
+							<div class="row">
+								<div class="col-md-12 mb-3">
+									<div class="title">
+										<label class="form-label">Name:</label>
+										<input type="text" id="viewName" class="form-control" readonly>
+									</div>
+								</div>
+								<div class="col-md-12 mb-3">
+									<div class="description">
+										<label class="form-label">Description:</label>
+										<textarea id="viewDescription" class="form-control" rows="5" readonly></textarea>
+									</div>
+								</div>
+								<div class="col-md-12 mb-3">
+									<div class="created-by">
+										<label class="form-label">Created By:</label>
+										<input type="text" id="viewCreatedBy" class="form-control" readonly>
+									</div>
+								</div>
+								<div class="col-md-12 mb-3">
+									<div class="date-created">
+										<label class="form-label">Date Created:</label>
+										<input type="text" id="viewDateCreated" class="form-control" readonly>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<div class="d-flex gap-2 justify-content-center w-100">
+						<button type="button" id="btn-close-view" class="btn btn-light" data-bs-dismiss="modal">
+							<i class="feather-x-circle me-2"></i>
+							<span>Close</span>
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--! ================================================================ !-->
+	<!--! END: Modal View Status !-->
+	<!--! ================================================================ !-->
+	@await Html.PartialAsync("_DeleteReasonModal");
+
+}
+
+@section Scripts {
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+	<script src="~/Content/view_js/Region.js" asp-append-version="true"></script>
+	<script src="~/Content/assets/js/customSweetAlert.js" asp-append-version="true"></script>
+}

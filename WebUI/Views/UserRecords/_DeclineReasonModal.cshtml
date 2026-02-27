@@ -1,0 +1,28 @@
+<!--! Decline Reason Modal !-->
+<div class="modal fade" id="declineReasonModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="feather-alert-circle text-danger me-2"></i>Decline Reason
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <label class="form-label fw-semibold">
+                    Reason for declining <span class="text-danger">*</span>
+                </label>
+                <textarea class="form-control" id="declineReasonText" rows="4" placeholder="Enter reason for declining this request..." required></textarea>
+                <div class="invalid-feedback">Please provide a reason for declining.</div>
+            </div>
+            <div class="modal-footer d-flex justify-content-center gap-2">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+                    <i class="feather-x me-2"></i>Cancel
+                </button>
+                <button type="button" class="btn btn-danger" id="confirmDeclineBtn">
+                    <i class="feather-x me-2"></i>Confirm Decline
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,91 @@
+﻿@model CustomerRequestsDTO;
+
+<div class="modal fade" id="createCustomerRequestModal" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">New Customer Request</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            @* Form keeps tag helpers for routing *@
+            <form id="customerRequestForm" method="post" novalidate>
+
+                @Html.AntiForgeryToken()
+
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label for="AccountNumber" class="form-label">Account Number</label>
+                            <div class="input-group">
+                                <input type="text" name="AccountNumber" id="txtAccountNumber" class="form-control" placeholder="Enter account number" required>
+                                <button type="button" class="btn btn-primary" id="searchAccountBtn">
+                                    <i class="feather-search"></i>
+                                </button>
+                                <div class="invalid-feedback">Please enter a valid account number.</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <label for="AccountBranchName" class="form-label">Account Branch Name</label>
+                            <select name="AccountBankBranchID" id="txtAccountBranchName" class="form-control" required>
+                                <option value="">-- Select Account Branch Name --</option>
+                                @foreach (var item in Model.BankBranches)
+                                {
+                                    <option value="@item.Id">@item.Name</option>
+                                }
+                            </select>
+                            <div class="invalid-feedback">Account Branch Name is required</div>
+                        </div>
+
+                        <div class="col-md-12 mb-4">
+                            <label for="AccountName" class="form-label">Account Name</label>
+                            <input type="text" name="T24CustomerName" id="txtT24CustomerName" class="form-control" readonly required>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <label for="ModifiedCustomerName" class="form-label">Modified Customer Name</label>
+                            <input type="text" name="ModifiedCustomerName_1" id="txtModifiedCustomerName" class="form-control" required>
+                            <div class="invalid-feedback">Modified Account Name is required</div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <label for="ModifiedCustomerName2" class="form-label">Modified Customer Name 2 (Optional)</label>
+                            <input type="text" name="ModifiedCustomerName_2" id="txtModifiedCustomerName2" class="form-control">
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <label for="BookType" class="form-label">Book Type</label>
+                            <select name="BookTypeID" id="txtBookType" class="form-control" required>
+                                <option value="">-- Select Book Type --</option>
+                                @foreach (var item in Model.BookTypes)
+                                {
+                                    <option value="@item.Id">@item.Name</option>
+                                }
+                            </select>
+                            <div class="invalid-feedback">Please select a book type</div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <label for="Quantity" class="form-label">Quantity</label>
+                            <input type="number" name="Quantity" id="txtQuantity" class="form-control" min="1" required>
+                            <div class="invalid-feedback">Please enter a valid quantity</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer d-flex justify-content-center gap-2">
+                    <button type="submit" class="btn btn-success" id="submitFormBtn">
+                        <i class="feather-plus me-2"></i><span>Submit Request</span>
+                    </button>
+                    <button type="reset" class="btn btn-warning" id="clearFormBtn">
+                        <i class="feather-refresh-cw me-2"></i><span>Reset</span>
+                    </button>
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+                        <i class="feather-x me-2"></i><span>Cancel</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+	</div>
+</div>

@@ -1,0 +1,294 @@
+﻿@{
+    ViewData["Title"] = "Authorize User Records";
+}
+
+@section PageHeader {
+    <div class="page-header">
+        <div class="page-header-left d-flex align-items-center">
+            <div class="page-header-title">
+                <h5 class="m-b-10">Authorize User Records</h5>
+            </div>
+            <ul class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">Home</a></li>
+                <li class="breadcrumb-item">Authorize User Records</li>
+            </ul>
+        </div>
+        <div class="page-header-right ms-auto">
+            <div class="page-header-right-items">
+                <div class="d-flex align-items-center gap-2 page-header-right-items-wrapper">
+                    <a asp-action="AuthorizerSelfPasswordChange" asp-controller="AuthorizeUserRecords" class="btn btn-warning me-2">
+                        <i class="feather-lock me-2"></i>
+                        <span>Change Password</span>
+                    </a>
+                    <a asp-action="AuditTrails" asp-controller="AuthorizeUserRecords" class="btn btn-warning me-2">
+                        <i class="bi bi-journal-bookmark me-2"></i>
+                        <span>View Audit Trails</span>
+                    </a>
+                    <a asp-action="Index" asp-controller="Home" class="btn btn-light">
+                        <i class="feather-home me-2"></i>
+                        <span>Back to Home</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Anti-forgery token for AJAX requests -->
+@Html.AntiForgeryToken()
+
+<div class="main-content">
+    <h1>Authorize User Records Panel</h1>
+    <p class="text-muted mb-4">Authorize validated records from Apex Validator</p>
+
+    <!-- Info Card -->
+    <div class="col-lg-12 mb-4">
+        <div class="alert alert-info">
+            <div class="d-flex align-items-center">
+                <i class="feather-info me-3 fs-4"></i>
+                <div>
+                    <h6 class="mb-1">Workflow Information</h6>
+                    <p class="mb-0 fs-13">
+                        Records shown here have been:
+                        <span class="badge bg-secondary">Captured by RCB</span>
+                        <i class="feather-arrow-right mx-1"></i>
+                        <span class="badge bg-primary">Authorized by RCB Supervisor</span>
+                        <i class="feather-arrow-right mx-1"></i>
+                        <span class="badge bg-success">Validated by Apex Validator</span>
+                        <i class="feather-arrow-right mx-1"></i>
+                        <span class="badge bg-warning text-dark">Pending Your Authorization</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pending Records Table -->
+    <div class="col-lg-12">
+        <div class="card stretch stretch-full">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title">Validated Records Pending Authorization</h5>
+                <div class="d-flex gap-2">
+                    <span class="badge bg-primary" id="recordCount">0 records</span>
+                    <button type="button" class="btn btn-sm btn-light" id="refreshBtn">
+                        <i class="feather-refresh-cw"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover" id="pendingRecordsTable">
+                        <thead>
+                            <tr>
+                                <th>Bank Name</th>
+                                <th>Account Number</th>
+                                <th>Book Type</th>
+                                <th>Number of Copies</th>
+                                <th>Validated By</th>
+                                <th class="text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recordsTableBody">
+                            <tr class="empty-state">
+                                <td colspan="6" class="text-center py-4">
+                                    <div class="text-muted">
+                                        <i class="feather-inbox display-1"></i>
+                                        <p>Loading records...</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Placeholder Message -->
+    <div class="col-lg-12 mt-4">
+        <div class="alert alert-warning">
+            <i class="feather-alert-triangle me-2"></i>
+            <strong>Note:</strong> This is a placeholder implementation. Full authorization functionality will be implemented once the data model and workflow are finalized.
+        </div>
+    </div>
+</div>
+
+<!-- Decline Reason Modal -->
+<div class="modal fade" id="declineReasonModal" tabindex="-1" aria-labelledby="declineReasonModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title" id="declineReasonModalLabel">
+                    <i class="feather-x-circle me-2"></i>Decline Record
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="declineReasonText" class="form-label">Reason for Declining <span class="text-danger">*</span></label>
+                    <textarea class="form-control" id="declineReasonText" rows="4" placeholder="Enter the reason for declining this record..." required></textarea>
+                    <div class="invalid-feedback">Please provide a reason for declining.</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="feather-arrow-left me-2"></i>Cancel
+                </button>
+                <button type="button" class="btn btn-danger" id="confirmDeclineBtn">
+                    <i class="feather-x me-2"></i>Confirm Decline
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/sweetalert2_custom.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Load pending records on page load
+            loadPendingRecords();
+
+            // Refresh button
+            $('#refreshBtn').on('click', function () {
+                loadPendingRecords();
+                sweetalert2popup("Refreshed", "Pending records have been refreshed.", "success");
+            });
+
+            // Load pending records
+            function loadPendingRecords() {
+                $.get('@Url.Action("GetPendingRecords", "AuthorizeUserRecords")', function (records) {
+                    const $tbody = $('#recordsTableBody');
+                    $tbody.empty();
+
+                    // Update record count
+                    $('#recordCount').text(records.length + ' records');
+
+                    if (records.length === 0) {
+                        $tbody.append(`
+                            <tr class="empty-state">
+                                <td colspan="6" class="text-center py-4">
+                                    <div class="text-muted">
+                                        <i class="feather-inbox display-1"></i>
+                                        <p>No pending records found.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        `);
+                        return;
+                    }
+
+                    records.forEach(function(record) {
+                        $tbody.append(`
+                            <tr>
+                                <td>${record.bankName}</td>
+                                <td>${record.accountNumber}</td>
+                                <td>${record.bookType}</td>
+                                <td>${record.numberOfCopies}</td>
+                                <td>${record.validatedBy}</td>
+                                <td>
+                                    <div class="hstack gap-2 justify-content-end">
+                                        <button type="button" class="btn btn-sm btn-success" onclick="authorizeRecord(${record.id})">
+                                            <i class="feather-check me-1"></i>Authorize
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-danger" onclick="openRejectModal(${record.id})">
+                                            <i class="feather-x me-1"></i>Reject
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        `);
+                    });
+                });
+            }
+
+            // Authorize function with SweetAlert2 confirmation
+            window.authorizeRecord = function(id) {
+                Swal.fire({
+                    title: 'Confirm Authorization',
+                    text: "Are you sure you want to authorize this record for final processing?",
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#28a745',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Yes, Authorize'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: '@Url.Action("AuthorizeRecord", "AuthorizeUserRecords")',
+                            type: 'POST',
+                            data: {
+                                id: id,
+                                __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                            },
+                            success: function (response) {
+                                if (response.success) {
+                                    sweetalert2popup("Authorized!", response.message, "success");
+                                    loadPendingRecords();
+                                } else {
+                                    sweetalert2popup("Error", response.message || "Authorization failed.", "error");
+                                }
+                            },
+                            error: function () {
+                                sweetalert2popup("System Error", "Could not connect to the server.", "error");
+                            }
+                        });
+                    }
+                });
+            }
+
+            // Decline modal handling
+            let pendingRejectId = null;
+            const declineModal = new bootstrap.Modal(document.getElementById('declineReasonModal'));
+
+            window.openRejectModal = function (id) {
+                pendingRejectId = id;
+                $('#declineReasonText').val('').removeClass('is-invalid');
+                declineModal.show();
+            };
+
+            $('#confirmDeclineBtn').on('click', function () {
+                const reason = $('#declineReasonText').val().trim();
+
+                if (!reason) {
+                    $('#declineReasonText').addClass('is-invalid');
+                    return false;
+                }
+
+                const $btn = $(this);
+                $btn.prop('disabled', true).html('<i class="feather-loader fa-spin me-2"></i>Processing...');
+
+                $.ajax({
+                    url: '@Url.Action("RejectRecord", "AuthorizeUserRecords")',
+                    type: 'POST',
+                    data: {
+                        id: pendingRejectId,
+                        reason: reason,
+                        __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            declineModal.hide();
+                            loadPendingRecords();
+                            sweetalert2popup("Record Rejected", "The request has been declined successfully.", "success");
+                        } else {
+                            sweetalert2popup("Error", response.message || "Rejection failed.", "error");
+                        }
+                    },
+                    error: function () {
+                        sweetalert2popup("System Error", "Could not connect to the server.", "error");
+                    },
+                    complete: function () {
+                        $btn.prop('disabled', false).html('<i class="feather-x me-2"></i>Confirm Decline');
+                    }
+                });
+            });
+
+            $('#declineReasonText').on('input', function() {
+                $(this).removeClass('is-invalid');
+            });
+        });
+    </script>
+}

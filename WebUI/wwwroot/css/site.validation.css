@@ -1,0 +1,20 @@
+/* Small styling for Parsley + Bootstrap messages */
+.parsley-errors-list {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 0.25rem;
+    margin-bottom: 0;
+    color: #dc3545; /* bootstrap danger */
+    font-size: 0.875rem;
+}
+
+.invalid-feedback {
+    color: #dc3545;
+    font-size: 0.875rem;
+}
+
+/* Keep inputs with error visually consistent */
+.form-control.is-invalid {
+    border-color: #dc3545;
+    box-shadow: none;
+}

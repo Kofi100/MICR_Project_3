@@ -1,0 +1,138 @@
+﻿@* @model WebUI.Models.ViewModels.UserCreateViewModel *@
+@model UserProfileDTO;
+@{
+
+}
+
+
+<div class="modal fade" id="reviewUserModal" tabindex="-1">
+	<div class="modal-dialog modal-lg modal-dialog-centered">
+		<div class="modal-content shadow-lg">
+
+			<div class="modal-header">
+				<h5 class="modal-title">Add User</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			</div>
+
+			<div class="modal-body">
+				<form asp-action="CreateUserProfile" asp-controller="UserProfile" method="post" id="userCreateForm">
+					@Html.AntiForgeryToken()
+					<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+					<div class="row">
+						<!-- Row 1: Full Name (left) - Username (right) -->
+						<div class="col-md-6 mb-4">
+							<label class="form-label">
+								Full Name <span class="text-danger">*</span>
+							</label>
+							<input class="form-control" id="txtFullname" name="FullName" placeholder="Enter full name" data-parsley-error-message="Fullname Required" required="" />
+						</div>
+
+						<div class="col-md-6 mb-4">
+							<label class="form-label">
+								Username <span class="text-danger">*</span>
+							</label>
+							<input class="form-control" id="txtUsername" name="Username" placeholder="Enter username" />
+						</div>
+
+						<!-- Row 2: Bank (left) - Branch (right) -->
+						<div class="col-md-6 mb-4">
+							<label class="form-label">
+								Bank <span class="text-danger">*</span>
+							</label>
+							<select class="form-control" id="bankDropdown" name="BankID" data-parsley-error-message="Bank Required" required="">
+								<option value="">-- Select Bank --</option>
+								@foreach (var item in Model.Banks)
+								{
+									<option value="@item.Id">@item.Name</option>
+								}
+							</select>
+						</div>
+
+						<div class="col-md-6 mb-4">
+							<label class="form-label">
+								Branch <span class="text-danger">*</span>
+							</label>
+							<select class="form-control" id="branchDropdown" name="BankBranchID" data-parsley-error-message="Branch Required" required="">
+								<option value="">-- Select Branch --</option>
+								@foreach (var item in Model.BankBranches)
+								{
+									<option value="@item.Id">@item.Name</option>
+								}
+							</select>
+						</div>
+
+						<!-- Row 3: Password (left) - Confirm Password (right) -->
+						<div class="col-md-6 mb-4">
+							<label class="form-label">
+								Password <span class="text-danger">*</span>
+							</label>
+							<div class="input-group">
+								<input class="form-control" id="txtPassword" name="Password" placeholder="Enter password" required="" />
+								<button class="btn btn-light-brand" type="button" id="togglePassword">
+									<i class="feather-eye" id="togglePasswordIcon"></i>
+								</button>
+							</div>
+							<small class="form-text text-muted">Password must be at least 6 characters long</small>
+
+						</div>
+
+						<div class="col-md-6 mb-4">
+							<label class="form-label">
+								Confirm Password <span class="text-danger">*</span>
+							</label>
+							<div class="input-group">
+								<input class="form-control" placeholder="Confirm password" id="confirmPasswordInput" />
+								<button class="btn btn-light-brand" type="button" id="toggleConfirmPassword">
+									<i class="feather-eye" id="toggleConfirmPasswordIcon"></i>
+								</button>
+							</div>
+						</div>
+
+						<!-- Row 4: Email (full width) -->
+						<div class="col-md-12 mb-4">
+							<label class="form-label">
+								Email <span class="text-danger">*</span>
+							</label>
+							<input class="form-control" id="txtEmailAddress" name="EmailAddress" placeholder="Enter email address" />
+						</div>
+
+						<div class="col-md-12 mb-4">
+							<label class="form-label">Assign Roles <span class="text-danger">*</span></label>
+							<select class="form-control select2" name="UserRoles" id="userRolesDropdown" multiple="multiple">
+								@if (Model?.Roles != null)
+								{
+									@foreach (var role in Model.Roles)
+									{
+										<option value="@role.Id">@role.Name</option>
+									}
+								}
+							</select>
+							<small class="text-muted">You can select multiple roles for this user.</small>
+						</div>
+					</div>
+
+					<div class="d-flex justify-content-center gap-2">
+						<button type="submit" class="btn btn-primary">
+							<i class="feather-save me-2"></i>
+							<span>Create User</span>
+						</button>
+						<button type="reset" class="btn btn-warning">
+							<i class="feather-refresh-cw me-2"></i>
+							<span>Reset</span>
+						</button>
+						<button type="button" data-bs-dismiss="modal" class="btn btn-danger">
+							<i class="feather-x me-2"></i>
+							<span>Cancel</span>
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+@section Scripts {
+	<script src="~/Content/view_js/UserProfile.js" asp-append-version="true"> </script>
+}

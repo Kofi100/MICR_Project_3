@@ -1,0 +1,300 @@
+﻿@model BookTypeDTO;
+@using BusinessLogic;
+@inject IHttpContextAccessor HttpContextAccessor;
+@{
+	ViewData["Title"] = "Book Type";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+
+	var loginUser = HttpContextAccessor.HttpContext?.Session?.GetObject<LoginUserDetails>("UserProfile");
+	var userSignedIn = loginUser?.MyProfile?.Id;
+}
+
+@section PageHeader {
+	<div class="page-header">
+		<div class="page-header-left d-flex align-items-center">
+			<div class="page-header-title">
+				<h5 class="m-b-10">Settings</h5>
+			</div>
+			<ul class="breadcrumb">
+				<li class="breadcrumb-item">Book Type</li>
+			</ul>
+		</div>
+		<div class="page-header-right ms-auto">
+			<div class="page-header-right-items">
+				<div class="d-flex align-items-center gap-2 page-header-right-items-wrapper">
+					<a asp-action="Index" asp-controller="Home" class="btn btn-light">
+						<i class="feather-arrow-left me-2"></i>
+						<span>Back to Dashboard</span>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+}
+
+<!-- Book Type Table -->
+<div class="col-lg-12">
+	<div class="card stretch stretch-full">
+		<div class="card-header d-flex align-items-center justify-content-between">
+			<h5 class="card-title">Book Type List</h5>
+			<div class="d-flex gap-2">
+				<button type="button" class="btn btn-sm btn-light-primary" id="refreshTableBtn">
+					<i class="feather-refresh-cw me-2"></i>
+					<span>Refresh Table</span>
+				</button>
+				<button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#add-bookType">
+					<i class="feather-plus me-2"></i>
+					<span>Add Book Type</span>
+				</button>
+			</div>
+		</div>
+		<div class="card-body p-0">
+			<div class="table-responsive">
+				<table id="bookTypeList" class="table table-hover">
+					<thead>
+						<tr>
+							<th class="text-md-start">Code</th>
+							<th class="text-md-start">Name</th>
+							<th class="text-md-start">Account Type</th>
+							<th class="text-md-start">Transaction Code</th>
+							<th class="text-md-start">No. of Leaflet</th>
+							<th class="text-md-start">Actions</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr class="empty-state">
+							<td colspan="6" class="text-center py-4">
+								<div class="text-muted">
+									<i class="feather-book display-1"></i>
+									<p>No book types found. Add a new book type above.</p>
+								</div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section Modals {
+	<!--! ================================================================ !-->
+	<!--! BEGIN: Modal Add/Edit Book Type !-->
+	<!--! ================================================================ !-->
+	<div class="modal fade" id="add-bookType" aria-hidden="true" role="dialog">
+		<div class="modal-dialog modal-dialog-scrollable modal-dialog-centered" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title text-center w-100">Book Type</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<div class="notes-box">
+						<div class="notes-content">
+							<form id="frmBookType" method="post" data-parsley-validate="">
+								<div class="row">
+									<input type="hidden" id="txtId" name="Id">
+									<input type="hidden" id="txtCreatedUser" name="CreatedByUserID" value="@userSignedIn">
+
+									<div class="col-md-12 mb-3">
+										<div class="title">
+											<label class="form-label">Code:</label>
+											<input type="text"
+												   id="txtCode"
+												   name="BookTypeCode"
+												   class="form-control"
+												   placeholder="Code"
+												   maxlength="10"
+												   required
+												   data-parsley-required-message="Please enter a code for the book type."
+												   data-parsley-errors-container="#txtCodeError" />
+											<div id="txtCodeError" class="invalid-feedback d-block" style="display:none;"></div>
+										</div>
+									</div>
+
+									<div class="col-md-12 mb-3">
+										<div class="title">
+											<label class="form-label">Name:</label>
+											<input type="text"
+												   id="txtName"
+												   name="BookTypeName"
+												   class="form-control"
+												   placeholder="Name"
+												   maxlength="100"
+												   required
+												   data-parsley-required-message="Please enter a name for the book type."
+												   data-parsley-errors-container="#txtNameError" />
+											<div id="txtNameError" class="invalid-feedback d-block" style="display:none;"></div>
+										</div>
+									</div>
+
+									<div class="col-md-12 mb-3">
+										<div class="title">
+											<label class="form-label">Account Type:</label>
+											<select id="txtAccountType"
+													name="AccountTypeID"
+													class="form-control"
+													data-select2-selector="default"
+													required
+													data-parsley-required-message="Please select an account type."
+													data-parsley-errors-container="#txtAccountTypeError">
+												<option value="">Select Account Type</option>
+												@foreach (var item in Model.AccountTypes)
+												{
+													<option value="@item.Id">@item.Name</option>
+												}
+											</select>
+											<div id="txtAccountTypeError" class="invalid-feedback d-block" style="display:none;"></div>
+										</div>
+									</div>
+
+									<div class="col-md-12 mb-3">
+										<div class="title">
+											<label class="form-label">Transaction Code:</label>
+											<select id="txtTransactionCode"
+													name="TransactionCodeID"
+													class="form-control"
+													data-select2-selector="default"
+													data-parsley-errors-container="#txtTransactionCodeError">
+												<option value="">Select Transaction Code</option>
+												@foreach (var item in Model.TransactionCodes)
+												{
+													<option value="@item.Id">@item.Name</option>
+												}
+											</select>
+											<div id="txtTransactionCodeError" class="invalid-feedback d-block" style="display:none;"></div>
+										</div>
+									</div>
+
+									<div class="col-md-12 mb-3">
+										<div class="title">
+											<label class="form-label">Number of Leaflet:</label>
+											<select id="txtNumberOfLeaflet"
+													name="NumberOfLeafletID"
+													class="form-control"
+													data-select2-selector="default"
+													required
+													data-parsley-required-message="Please select number of leaflet."
+													data-parsley-errors-container="#txtNumberOfLeafletError">
+												<option value="">Select Number of Leaflet</option>
+												@foreach (var item in Model.NumberOfLeaflets)
+												{
+													<option value="@item.Id">@item.Name</option>
+												}
+											</select>
+											<div id="txtNumberOfLeafletError" class="invalid-feedback d-block" style="display:none;"></div>
+										</div>
+									</div>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<div class="d-flex gap-2 justify-content-center w-100">
+						<button type="submit" id="btn-save" class="btn btn-success">
+							<i class="feather-save me-2"></i>
+							<span>Create</span>
+						</button>
+						<button type="submit" id="btn-update" class="btn btn-primary" style="display:none;">
+							<i class="feather-edit me-2"></i>
+							<span>Update</span>
+						</button>
+						<button type="button" id="btn-clear" class="btn btn-warning">
+							<i class="feather-refresh-cw me-2"></i>
+							<span>Reset</span>
+						</button>
+						<button type="button" id="btn-close" class="btn btn-light" data-bs-dismiss="modal">
+							<i class="feather-x-circle me-2"></i>
+							<span>Close</span>
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--! ================================================================ !-->
+	<!--! END: Modal Add/Edit Book Type !-->
+	<!--! ================================================================ !-->
+	<!--! ================================================================ !-->
+	<!--! BEGIN: Modal View Book Type !-->
+	<!--! ================================================================ !-->
+	<div class="modal fade" id="view-bookType" aria-hidden="true" role="dialog">
+		<div class="modal-dialog modal-dialog-scrollable modal-dialog-centered" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title text-center w-100">View Book Type</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<div class="notes-box">
+						<div class="notes-content">
+							<div class="row">
+								<div class="col-md-12 mb-3">
+									<div class="code">
+										<label class="form-label">Code:</label>
+										<input type="text" id="viewCode" class="form-control" readonly>
+									</div>
+								</div>
+								<div class="col-md-12 mb-3">
+									<div class="name">
+										<label class="form-label">Name:</label>
+										<input type="text" id="viewName" class="form-control" readonly>
+									</div>
+								</div>
+								<div class="col-md-12 mb-3">
+									<div class="accountType">
+										<label class="form-label">Account Type:</label>
+										<input type="text" id="viewAccountType" class="form-control" readonly>
+									</div>
+								</div>
+								<div class="col-md-12 mb-3">
+									<div class="transactionCode">
+										<label class="form-label">Transaction Code:</label>
+										<input type="text" id="viewTransactionCode" class="form-control" readonly>
+									</div>
+								</div>
+								<div class="col-md-12 mb-3">
+									<div class="numberOfLeaflet">
+										<label class="form-label">Number of Leaflet:</label>
+										<input type="text" id="viewNumberOfLeaflet" class="form-control" readonly>
+									</div>
+								</div>
+								<div class="col-md-12 mb-3">
+									<div class="created-by">
+										<label class="form-label">Created By:</label>
+										<input type="text" id="viewCreatedBy" class="form-control" readonly>
+									</div>
+								</div>
+								<div class="col-md-12 mb-3">
+									<div class="date-created">
+										<label class="form-label">Date Created:</label>
+										<input type="text" id="viewDateCreated" class="form-control" readonly>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<div class="d-flex gap-2 justify-content-center w-100">
+						<button type="button" id="btn-close-view" class="btn btn-light" data-bs-dismiss="modal">
+							<i class="feather-x-circle me-2"></i>
+							<span>Close</span>
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--! ================================================================ !-->
+	<!--! END: Modal View Book Type !-->
+	<!--! ================================================================ !-->
+	@await Html.PartialAsync("_DeleteReasonModal");
+}
+
+@section Scripts {
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+	<script src="~/Content/view_js/BookType.js" asp-append-version="true"></script>
+	<script src="~/Content/assets/js/customSweetAlert.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,489 @@
+﻿<div class="main-content p-0">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card stretch stretch-full">
+                <div class="card-header">
+                    <div class="d-flex align-items-center justify-content-between w-100">
+                        <h5 class="card-title mb-0">Users List</h5>
+                        <div class="d-flex align-items-center gap-2"> 
+                            <button type="button" class="btn btn-primary w-100" id="refreshUserBtn">
+                                    <i class="feather-refresh-cw me-2"></i>
+                                    Refresh
+                                </button>
+                            <div class="dropdown">
+                               
+                                <a class="btn btn-icon btn-light-brand" data-bs-toggle="dropdown" data-bs-offset="0, 12" data-bs-auto-close="outside">
+                                    <i class="feather-filter"></i>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-end">
+                                    <a href="javascript:void(0);" class="dropdown-item">
+                                        <i class="feather-eye me-3"></i>
+                                        <span>All Users</span>
+                                    </a>
+                                    <a href="javascript:void(0);" class="dropdown-item">
+                                        <i class="feather-user-check me-3"></i>
+                                        <span>Active</span>
+                                    </a>
+                                    <a href="javascript:void(0);" class="dropdown-item">
+                                        <i class="feather-user-x me-3"></i>
+                                        <span>Inactive</span>
+                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <a href="javascript:void(0);" class="dropdown-item">
+                                        <i class="feather-users me-3"></i>
+                                        <span>By Bank</span>
+                                    </a>
+                                    <a href="javascript:void(0);" class="dropdown-item">
+                                        <i class="feather-map-pin me-3"></i>
+                                        <span>By Branch</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="dropdown">
+                                <a class="btn btn-icon btn-light-brand" data-bs-toggle="dropdown" data-bs-offset="0, 12" data-bs-auto-close="outside">
+                                    <i class="feather-paperclip"></i>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-end">
+                                    <a href="javascript:void(0);" class="dropdown-item">
+                                        <i class="bi bi-filetype-pdf me-3"></i>
+                                        <span>PDF</span>
+                                    </a>
+                                    <a href="javascript:void(0);" class="dropdown-item">
+                                        <i class="bi bi-filetype-csv me-3"></i>
+                                        <span>CSV</span>
+                                    </a>
+                                    <a href="javascript:void(0);" class="dropdown-item">
+                                        <i class="bi bi-filetype-xml me-3"></i>
+                                        <span>XML</span>
+                                    </a>
+                                    <a href="javascript:void(0);" class="dropdown-item">
+                                        <i class="bi bi-filetype-exe me-3"></i>
+                                        <span>Excel</span>
+                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <a href="javascript:void(0);" class="dropdown-item">
+                                        <i class="bi bi-printer me-3"></i>
+                                        <span>Print</span>
+                                    </a>
+                                </div>
+                            </div>
+                           
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="usersTable">
+                            <thead>
+                                <tr>
+                                    <th class="wd-30">
+                                        <div class="btn-group mb-1">
+                                            <div class="custom-control custom-checkbox ms-1">
+                                                <input type="checkbox" class="custom-control-input" id="checkAllUsers">
+                                                <label class="custom-control-label" for="checkAllUsers"></label>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th>Full Name</th>
+                                    <th>Bank</th>
+                                    <th>Branch</th>
+                                    <th>Status</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <!-- Sample data rows -->
+                                <tr class="single-item">
+                                    <td>
+                                        <div class="item-checkbox ms-1">
+                                            <div class="custom-control custom-checkbox">
+                                                <input type="checkbox" class="custom-control-input checkbox" id="checkBox_1">
+                                                <label class="custom-control-label" for="checkBox_1"></label>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <a href="javascript:void(0)" class="hstack gap-3">
+                                            <div class="avatar-image avatar-md">
+                                                <img src="/assets/images/avatar/1.png" alt="" class="img-fluid">
+                                            </div>
+                                            <div>
+                                                <span class="text-truncate-1-line">Alexandra Della</span>
+                                                <small class="fs-12 fw-normal text-muted">alex.della@outlook.com</small>
+                                            </div>
+                                        </a>
+                                    </td>
+                                    <td>ABC Bank</td>
+                                    <td>Main Branch</td>
+                                    <td>
+                                        <span class="badge bg-warning" data-status-badge="1">Pending</span>
+                                    </td>
+                                    <td>
+                                        <div class="users-actions-cell hstack gap-2 justify-content-end">
+                                            <button type="button" 
+                                                    class="btn btn-primary btn-sm preview-btn"
+                                                    data-id="1"
+                                                    data-fullname="Alexandra Della"
+                                                    data-email="alex.della@outlook.com"
+                                                    data-role="NormalUser"
+                                                    data-bank="ABC Bank"
+                                                    data-branch="Main Branch"
+                                                    data-status="Pending">
+                                                <i class="feather feather-eye me-1"></i> Preview
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                                <tr class="single-item">
+                                    <td>
+                                        <div class="item-checkbox ms-1">
+                                            <div class="custom-control custom-checkbox">
+                                                <input type="checkbox" class="custom-control-input checkbox" id="checkBox_2">
+                                                <label class="custom-control-label" for="checkBox_2"></label>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <a href="javascript:void(0)" class="hstack gap-3">
+                                            <div class="avatar-image avatar-md bg-primary text-white">J</div>
+                                            <div>
+                                                <span class="text-truncate-1-line">John Smith</span>
+                                                <small class="fs-12 fw-normal text-muted">john.smith@email.com</small>
+                                            </div>
+                                        </a>
+                                    </td>
+                                    <td>XYZ Bank</td>
+                                    <td>Downtown Branch</td>
+                                    <td>
+                                        <span class="badge bg-success" data-status-badge="2">Approved</span>
+                                    </td>
+                                    <td>
+                                        <div class="users-actions-cell hstack gap-2 justify-content-end">
+                                            <button type="button" 
+                                                    class="btn btn-primary btn-sm preview-btn"
+                                                    data-id="2"
+                                                    data-fullname="John Smith"
+                                                    data-email="john.smith@email.com"
+                                                    data-role="Supervisor"
+                                                    data-bank="XYZ Bank"
+                                                    data-branch="Downtown Branch"
+                                                    data-status="Approved">
+                                                <i class="feather feather-eye me-1"></i> Preview
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                                <tr class="single-item">
+                                    <td>
+                                        <div class="item-checkbox ms-1">
+                                            <div class="custom-control custom-checkbox">
+                                                <input type="checkbox" class="custom-control-input checkbox" id="checkBox_3">
+                                                <label class="custom-control-label" for="checkBox_3"></label>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <a href="javascript:void(0)" class="hstack gap-3">
+                                            <div class="avatar-image avatar-md">
+                                                <img src="/assets/images/avatar/2.png" alt="" class="img-fluid">
+                                            </div>
+                                            <div>
+                                                <span class="text-truncate-1-line">Sarah Johnson</span>
+                                                <small class="fs-12 fw-normal text-muted">sarah.j@example.com</small>
+                                            </div>
+                                        </a>
+                                    </td>
+                                    <td>First National Bank</td>
+                                    <td>West Side Branch</td>
+                                    <td>
+                                        <span class="badge bg-danger" data-status-badge="3">Declined</span>
+                                    </td>
+                                    <td>
+                                        <div class="users-actions-cell hstack gap-2 justify-content-end">
+                                            <button type="button" 
+                                                    class="btn btn-primary btn-sm preview-btn"
+                                                    data-id="3"
+                                                    data-fullname="Sarah Johnson"
+                                                    data-email="sarah.j@example.com"
+                                                    data-role="Teller"
+                                                    data-bank="First National Bank"
+                                                    data-branch="West Side Branch"
+                                                    data-status="Declined">
+                                                <i class="feather feather-eye me-1"></i> Preview
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                                <!-- Debug/Sample Users -->
+                                <tr class="single-item">
+                                    <td>
+                                        <div class="item-checkbox ms-1">
+                                            <div class="custom-control custom-checkbox">
+                                                <input type="checkbox" class="custom-control-input checkbox" id="checkBox_debug_1">
+                                                <label class="custom-control-label" for="checkBox_debug_1"></label>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <a href="javascript:void(0)" class="hstack gap-3">
+                                            <div class="avatar-image avatar-md bg-warning text-white">D</div>
+                                            <div>
+                                                <span class="text-truncate-1-line">Debug User</span>
+                                                <small class="fs-12 fw-normal text-muted">debug@example.com</small>
+                                            </div>
+                                        </a>
+                                    </td>
+                                    <td>Debug Bank</td>
+                                    <td>Debug Branch</td>
+                                    <td>
+                                        <span class="badge bg-warning" data-status-badge="999">Pending</span>
+                                    </td>
+                                    <td>
+                                        <div class="users-actions-cell hstack gap-2 justify-content-end">
+                                            <button type="button" 
+                                                    class="btn btn-primary btn-sm preview-btn"
+                                                    data-id="999"
+                                                    data-fullname="Debug User"
+                                                    data-email="debug@example.com"
+                                                    data-role="SystemAdmin"
+                                                    data-bank="Debug Bank"
+                                                    data-branch="Debug Branch"
+                                                    data-status="Pending">
+                                                <i class="feather feather-eye me-1"></i> Preview
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                                <tr class="single-item">
+                                    <td>
+                                        <div class="item-checkbox ms-1">
+                                            <div class="custom-control custom-checkbox">
+                                                <input type="checkbox" class="custom-control-input checkbox" id="checkBox_debug_2">
+                                                <label class="custom-control-label" for="checkBox_debug_2"></label>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <a href="javascript:void(0)" class="hstack gap-3">
+                                            <div class="avatar-image avatar-md bg-info text-white">L</div>
+                                            <div>
+                                                <span class="text-truncate-1-line">Local QA</span>
+                                                <small class="fs-12 fw-normal text-muted">qa@local.com</small>
+                                            </div>
+                                        </a>
+                                    </td>
+                                    <td>Local Bank</td>
+                                    <td>Main Branch</td>
+                                    <td>
+                                        <span class="badge bg-warning" data-status-badge="1000">Pending</span>
+                                    </td>
+                                    <td>
+                                        <div class="users-actions-cell hstack gap-2 justify-content-end">
+                                            <button type="button" 
+                                                    class="btn btn-primary btn-sm preview-btn"
+                                                    data-id="1000"
+                                                    data-fullname="Local QA"
+                                                    data-email="qa@local.com"
+                                                    data-role="Manager"
+                                                    data-bank="Local Bank"
+                                                    data-branch="Main Branch"
+                                                    data-status="Pending">
+                                                <i class="feather feather-eye me-1"></i> Preview
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+    $(document).ready(function() {
+        // Initialize DataTable with search functionality
+        const table = $('#usersTable').DataTable({
+            pageLength: 10,
+            lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],
+            order: [[1, 'asc']],
+            columnDefs: [
+                { orderable: false, targets: [0, 4] } // Disable sorting on checkbox and actions columns
+            ],
+            language: {
+                search: "_INPUT_",
+                searchPlaceholder: "Search users...",
+                lengthMenu: "Show _MENU_ entries",
+                info: "Showing _START_ to _END_ of _TOTAL_ users",
+                infoEmpty: "Showing 0 to 0 of 0 users",
+                infoFiltered: "(filtered from _MAX_ total users)",
+                paginate: {
+                    first: "First",
+                    last: "Last",
+                    next: "Next",
+                    previous: "Previous"
+                }
+            },
+            dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f>>rtip'
+        });
+        
+        // Handle ALL preview buttons (unified handler)
+        $(document).on('click', '.preview-btn', function() {
+            const id = $(this).data('id');
+            const fullname = $(this).data('fullname');
+            const email = $(this).data('email');
+            const role = $(this).data('role') || 'NormalUser';
+            const bank = $(this).data('bank');
+            const branch = $(this).data('branch');
+            
+            // Populate modal with data using the correct field IDs from _ReviewModal.cshtml
+            $('#m_fullName').val(fullname);
+            $('#m_role').val(role);
+            $('#m_bank').val(bank);
+            $('#m_branch').val(branch);
+            $('#m_userId').text(id || '--');
+            $('#m_status').text('Pending Review');
+            
+            // Set avatar with user initials
+            const initials = getInitials(fullname);
+            $('#m_avatar').html(initials);
+            
+            // Set role badge
+            const roleBadge = getRoleBadge(role);
+            $('#roleBadge').html(roleBadge);
+            
+            // Set button data attributes for approve/decline actions
+            $('#approveBtn').data('id', id);
+            $('#declineBtn').data('id', id);
+            
+            // Show the modal (correct ID: reviewUserModal)
+            $('#reviewUserModal').modal('show');
+        });
+        
+        // Helper function to get initials from full name
+        function getInitials(fullName) {
+            if (!fullName) return '??';
+            const names = fullName.split(' ');
+            if (names.length >= 2) {
+                return (names[0].charAt(0) + names[names.length - 1].charAt(0)).toUpperCase();
+            }
+            return fullName.substring(0, 2).toUpperCase();
+        }
+        
+        // Helper function to get role badge
+        function getRoleBadge(role) {
+            const badgeClass = {
+                'SystemAdmin': 'badge bg-danger',
+                'Supervisor': 'badge bg-warning',
+                'NormalUser': 'badge bg-primary',
+                'Viewer': 'badge bg-info',
+                'Teller': 'badge bg-success',
+                'Manager': 'badge bg-purple'
+            }[role] || 'badge bg-secondary';
+            
+            return `<span class="${badgeClass}">${role}</span>`;
+        }
+        
+        // Check all functionality
+        $('#checkAllUsers').change(function() {
+            const isChecked = $(this).is(':checked');
+            $('.single-item .checkbox').prop('checked', isChecked);
+        });
+        
+        // Individual checkbox handling
+        $('.single-item .checkbox').change(function() {
+            const totalCheckboxes = $('.single-item .checkbox').length;
+            const checkedCheckboxes = $('.single-item .checkbox:checked').length;
+            $('#checkAllUsers').prop('checked', totalCheckboxes === checkedCheckboxes);
+        });
+        
+        // Initialize tooltips
+        $('[data-bs-toggle="tooltip"]').tooltip();
+    });
+</script>
+
+<style>
+    /* DataTables custom styling */
+    .dataTables_wrapper .dataTables_filter {
+        float: right;
+    }
+    
+    .dataTables_wrapper .dataTables_filter input {
+        border: 1px solid #dee2e6;
+        border-radius: 0.25rem;
+        padding: 0.375rem 0.75rem;
+        margin-left: 0.5rem;
+    }
+    
+    .dataTables_wrapper .dataTables_length select {
+        border: 1px solid #dee2e6;
+        border-radius: 0.25rem;
+        padding: 0.375rem 2rem 0.375rem 0.75rem;
+        margin: 0 0.5rem;
+    }
+    
+    .dataTables_wrapper .dataTables_info,
+    .dataTables_wrapper .dataTables_paginate {
+        padding-top: 1rem;
+    }
+    
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0.25rem 0.5rem;
+        margin-left: 2px;
+        border: 1px solid transparent;
+        border-radius: 0.25rem;
+    }
+    
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+        background: var(--bs-primary);
+        color: white !important;
+        border: 1px solid var(--bs-primary);
+    }
+    
+    .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+        background: var(--bs-light);
+        border-color: var(--bs-border-color);
+        color: var(--bs-body-color) !important;
+    }
+    
+    /* ACTIONS column normalization - Unified blue Preview button */
+    #usersTable tbody td {
+        vertical-align: middle;
+    }
+    
+    /* Normalize actions cell container */
+    .users-actions-cell {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 0.5rem 0;
+    }
+    
+    /* Normalize Preview buttons */
+    .users-actions-cell .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 36px;
+        padding: 0.375rem 0.75rem;
+        margin: 0;
+        line-height: 1.5;
+        white-space: nowrap;
+    }
+    
+    /* Ensure consistent icon sizing */
+    .users-actions-cell .btn-primary i {
+        font-size: 1rem;
+        line-height: 1;
+    }
+</style>

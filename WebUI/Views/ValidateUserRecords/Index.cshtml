@@ -1,0 +1,236 @@
+﻿@using BusinessLogic;
+@inject IHttpContextAccessor HttpContextAccessor;
+
+@{
+	ViewData["Title"] = "Apex User (Validator)";
+	var loginUser = HttpContextAccessor.HttpContext?.Session?.GetObject<LoginUserDetails>("UserProfile");
+	var userSignedIn = loginUser?.MyProfile?.Id;
+}
+
+@section PageHeader {
+	<div class="page-header">
+		<div class="page-header-left d-flex align-items-center">
+			<div class="page-header-title">
+				<h5 class="m-b-10">Apex User (Validator)</h5>
+			</div>
+			<ul class="breadcrumb">
+				<li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">Home</a></li>
+				<li class="breadcrumb-item">Apex Validator</li>
+			</ul>
+		</div>
+		<div class="page-header-right ms-auto">
+			<div class="page-header-right-items">
+				<div class="d-flex align-items-center gap-2 page-header-right-items-wrapper">
+					<a asp-action="ValidatorSelfPasswordChange" asp-controller="ValidateUserRecords" class="btn btn-warning me-2">
+						<i class="feather-lock me-2"></i>
+						<span>Change Password</span>
+					</a>
+					<a asp-action="AuditTrails" asp-controller="ValidateUserRecords" class="btn btn-warning me-2">
+						<i class="bi bi-journal me-2"></i>
+						<span>Audit Trails</span>
+					</a>
+
+					<a asp-action="Index" asp-controller="Home" class="btn btn-light">
+						<i class="feather-home me-2"></i>
+						<span>Back to Home</span>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+}
+
+<!-- Anti-forgery token for AJAX requests -->
+@Html.AntiForgeryToken()
+
+<div class="main-content">
+	<h1>Apex Validator Panel</h1>
+	<p class="text-muted mb-4">Validate customer requests that have been authorized by RCB</p>
+
+	<!-- Filter Section -->
+	<div class="col-lg-12 mb-3">
+		<div class="card">
+			<div class="card-body">
+				<div class="row align-items-end">
+					<div class="col-md-4">
+						<label class="form-label">Filter by Bank Name</label>
+						<select class="form-control" id="bankFilterDropdown">
+							<option value="">All Banks</option>
+						</select>
+					</div>
+					<div class="col-md-2">
+						<button type="button" class="btn btn-primary" id="applyFilterBtn">
+							<i class="feather-filter me-2"></i>
+							<span>Apply Filter</span>
+						</button>
+					</div>
+					<div class="col-md-6 text-end">
+						<button type="button" class="btn btn-light" id="refreshBtn">
+							<i class="feather-refresh-cw me-2"></i>
+							<span>Refresh</span>
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Pending Records Table -->
+	<div class="col-lg-12">
+		<div class="card stretch stretch-full">
+			<div class="card-header d-flex justify-content-between align-items-center">
+				<h5 class="card-title">Authorized Records Pending Validation</h5>
+				<span class="badge bg-primary" id="recordCount">0 records</span>
+			</div>
+			<div class="card-body p-0">
+				<div class="table-responsive">
+					<table class="table table-hover" id="pendingRecordsTable">
+						<thead>
+							<tr>
+								<th>Bank Name</th>
+								<th>Account Number</th>
+								<th>Book Type</th>
+								<th>Number of Copies</th>
+								<th>Branch</th>
+								<th class="text-end">Action</th>
+							</tr>
+						</thead>
+						<tbody id="recordsTableBody">
+							<tr class="empty-state">
+								<td colspan="6" class="text-center py-4">
+									<div class="text-muted">
+										<i class="feather-inbox display-1"></i>
+										<p>Loading records...</p>
+									</div>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section Modals {
+	<!--! Preview Record Modal !-->
+	<div class="modal fade" id="previewRecordModal" aria-hidden="true" role="dialog">
+		<div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title">Review Customer Request</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<input type="hidden" id="preview_recordId">
+					<div class="row">
+						<!-- Bank Name (Read-only) -->
+						<div class="col-md-6 mb-3">
+							<label class="form-label fw-bold">Bank Name</label>
+							<input type="text" class="form-control" id="preview_bankName" readonly>
+						</div>
+
+						<!-- Account Number (Read-only) -->
+						<div class="col-md-6 mb-3">
+							<label class="form-label fw-bold">Account Number</label>
+							<input type="text" class="form-control" id="preview_accountNumber" readonly>
+						</div>
+
+						<!-- Account Name (Read-only) -->
+						<div class="col-md-6 mb-3">
+							<label class="form-label fw-bold">Account Name</label>
+							<input type="text" class="form-control" id="preview_accountName" readonly>
+						</div>
+
+						<!-- Account Type (Read-only) -->
+						<div class="col-md-6 mb-3">
+							<label class="form-label fw-bold">Account Type</label>
+							<input type="text" class="form-control" id="preview_accountType" readonly>
+						</div>
+
+						<!-- Transaction Code (Read-only) -->
+						<div class="col-md-6 mb-3">
+							<label class="form-label fw-bold">Transaction Code</label>
+							<input type="text" class="form-control" id="preview_transactionCode" readonly>
+						</div>
+
+						<!-- Book Type (Read-only) -->
+						<div class="col-md-6 mb-3">
+							<label class="form-label fw-bold">Book Type</label>
+							<input type="text" class="form-control" id="preview_bookType" readonly>
+						</div>
+
+						<!-- Number of Copies (Read-only) -->
+						<div class="col-md-6 mb-3">
+							<label class="form-label fw-bold">Number of Copies</label>
+							<input type="text" class="form-control" id="preview_numberOfCopies" readonly>
+						</div>
+
+						<!-- Quantity (Read-only) -->
+						<div class="col-md-6 mb-3">
+							<label class="form-label fw-bold">Quantity</label>
+							<input type="text" class="form-control" id="preview_quantity" readonly>
+						</div>
+
+						<!-- Branch (Read Only) -->
+						<div class="col-md-6 mb-3">
+							<label class="form-label fw-bold">Branch</label>
+							<input type="text" class="form-control" id="preview_branch" readonly>
+						</div>
+					</div>
+
+					<div class="alert alert-info mt-3">
+						<i class="feather-info me-2"></i>
+						<strong>Note:</strong> This record has been authorized by RCB and is pending your validation.
+					</div>
+				</div>
+				<div class="modal-footer">
+					<div class="d-flex gap-2 w-100">
+						<button type="button" class="btn btn-success flex-fill" id="approveBtn">
+							<i class="feather-check me-2"></i>
+							<span>Approve</span>
+						</button>
+						<button type="button" class="btn btn-danger flex-fill" id="declineBtn">
+							<i class="feather-x me-2"></i>
+							<span>Decline</span>
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!--! Decline Reason Modal !-->
+	<div class="modal fade" id="declineReasonModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title">
+						<i class="feather-alert-circle text-danger me-2"></i>Decline Reason
+					</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<label class="form-label fw-semibold">
+						Reason for declining <span class="text-danger">*</span>
+					</label>
+					<textarea class="form-control" id="declineReasonText" rows="4" placeholder="Enter reason for declining this request..." required></textarea>
+					<div class="invalid-feedback">Please provide a reason for declining this request.</div>
+				</div>
+				<div class="modal-footer d-flex justify-content-center gap-2">
+					<button type="button" class="btn btn-light" data-bs-dismiss="modal">
+						<i class="feather-x me-2"></i>Cancel
+					</button>
+					<button type="button" class="btn btn-danger" id="confirmDeclineBtn">
+						<i class="feather-x me-2"></i>Confirm Decline
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+}
+
+@section Scripts {
+	<script src="~/Content/assets/js/customSweetAlert.js" asp-append-version="true"></script>
+	<script src="~/Content/view_js/ValidateUserRecords.js" asp-append-version="true"> </script>
+}

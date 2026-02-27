@@ -1,0 +1,178 @@
+﻿<div class="modal fade" id="reviewUserModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content shadow-lg">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Review User</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Vertical layout with better visual separation -->
+                <div class="user-review-container">
+                    
+                    <!-- User Avatar/Initials -->
+                    <div class="text-center mb-4">
+                        <div class="avatar-xxl bg-primary text-white d-inline-flex align-items-center justify-content-center rounded-circle" id="m_avatar">
+                            <!-- Initials will be set via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Vertical Form Fields -->
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <!-- Full Name -->
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold text-gray-600">Full Name</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="feather-user text-primary"></i>
+                                    </span>
+                                    <input type="text" class="form-control" id="m_fullName" readonly placeholder="User's full name">
+                                </div>
+                            </div>
+
+                            <!-- Role -->
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold text-gray-600">Role</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="feather-briefcase text-primary"></i>
+                                    </span>
+                                    <input type="text" class="form-control" id="m_role" readonly placeholder="User's role">
+                                    <span class="input-group-text bg-light" id="roleBadge">
+                                        <!-- Role badge will be added here -->
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Bank -->
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold text-gray-600">Bank</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="feather-home text-primary"></i>
+                                    </span>
+                                    <input type="text" class="form-control" id="m_bank" readonly placeholder="Associated bank">
+                                </div>
+                            </div>
+
+                            <!-- Branch -->
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold text-gray-600">Branch</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="feather-map-pin text-primary"></i>
+                                    </span>
+                                    <input type="text" class="form-control" id="m_branch" readonly placeholder="Branch location">
+                                </div>
+                            </div>
+
+                            <!-- Additional Information -->
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold text-gray-600">Additional Information</label>
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <div class="row">
+                                           
+                                            <div class="col-6">
+                                                <small class="text-muted d-block">Status</small>
+                                                <span class="badge bg-warning" id="m_status">Pending</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="modal-footer border-top pt-3 d-flex justify-content-center gap-2">
+                <button type="button" class="btn btn-success px-4 py-2" id="approveBtn" style="width: auto;">
+                    <i class="feather-check me-2"></i>Approve User
+                </button>
+                <button type="button" class="btn btn-outline-secondary px-4 py-2" data-bs-dismiss="modal" style="width: auto;">
+                    <i class="feather-x me-2"></i>Cancel
+                </button>
+                <button type="button" class="btn btn-danger px-4 py-2" id="declineBtn" style="width: auto;">
+                    <i class="feather-x me-2"></i>Decline
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- CRITICAL: JavaScript that connects the modal to your table -->
+<script>
+</script>
+
+
+<style>
+    .user-review-container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .avatar-xxl {
+        width: 80px;
+        height: 80px;
+        font-size: 32px;
+        font-weight: bold;
+    }
+    
+    .input-group-text {
+        min-width: 45px;
+        justify-content: center;
+    }
+    
+    .form-label {
+        font-size: 14px;
+        margin-bottom: 6px;
+    }
+    
+    .form-control[readonly] {
+        background-color: #f8f9fa;
+        border-color: #e9ecef;
+        color: #495057;
+    }
+    
+    .modal-footer {
+        gap: 10px;
+    }
+    
+    /* Blur effect on background when modal is open */
+    body.modal-open .main-content,
+    body.modal-open .nxl-container,
+    body.modal-open .page-header,
+    body.modal-open .nxl-navigation {
+        filter: blur(3px);
+        transition: filter 0.15s ease-in-out;
+    }
+    
+    /* Ensure modal is on top and not blurred */
+    .modal {
+        z-index: 1055;
+        filter: none !important;
+    }
+    
+    body.modal-blur-active .modal-backdrop,
+    .modal-backdrop.modal-backdrop-blur,
+    .modal-backdrop.show {
+        opacity: 1 !important;
+        background-color: rgba(0, 0, 0, 0.4) !important;
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+    }
+    
+    .modal-backdrop {
+        z-index: 1050;
+    }
+    
+    .modal-content {
+        filter: none !important;
+    }
+</style>

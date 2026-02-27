@@ -1,0 +1,153 @@
+﻿@{
+	ViewData["Title"] = "Login";
+	Layout = "_AuthLayout";
+
+	var resultdisplayed = ViewData["DbTestResult"] as string ?? "No status available";
+	var isDev = ViewData["IsDevelopment"] as bool? ?? false;
+	var connMasked = ViewData["ConnectionStringMasked"] as string ?? "";
+}
+
+<div class="container d-flex align-items-center justify-content-center" style="min-height:70vh;">
+	<div class="row w-100">
+		<div class="col-12 col-md-8 col-lg-6 mx-auto">
+			<div class="card shadow-sm">
+				<div class="card-body">
+					<div class="text-center mb-4">
+						<div class="avatar-text avatar-xl mb-3">
+							<i class="feather-log-in"></i>
+						</div>
+						<h3 class="fw-bold mb-1">Sign In</h3>
+						<p class="text-muted mb-0">Select where you work and your role to proceed</p>
+					</div>
+					<div class="text-center">
+						<h1 class="display-4">Database Test</h1>
+						<div class="alert @(resultdisplayed.Contains("Success") ? "alert-success" : (resultdisplayed.StartsWith("⚠") ? "alert-warning" : "alert-danger"))">
+							@resultdisplayed
+						</div>
+
+						@if (isDev && !string.IsNullOrEmpty(connMasked))
+						{
+							<div class="card mb-3">
+								<div class="card-body">
+									<strong>Connection (masked):</strong>
+									<pre class="mb-0">@connMasked</pre>
+								</div>
+							</div>
+						}
+					</div>
+					<form id="loginForm" asp-controller="Home" asp-action="Navigate" method="get" novalidate>
+						<div class="mb-3">
+							<label for="placeSelect" class="form-label">Place you work</label>
+							<select class="form-select" id="placeSelect" name="place" aria-label="Place you work">
+								<option value="">-- Select Place --</option>
+								<option value="RCB">RCB</option>
+								<option value="ApexBank">Apex Bank</option>
+							</select>
+							<div id="placeError" class="form-text text-danger d-none">Please select a place.</div>
+						</div>
+
+						<div class="mb-3">
+							<label for="roleSelect" class="form-label">Your role</label>
+							<select class="form-select" id="roleSelect" name="role" aria-label="Your role">
+								<option value="">-- Select Role --</option>
+							</select>
+							<div id="roleError" class="form-text text-danger d-none">Please select a role.</div>
+						</div>
+
+						<div class="d-grid gap-2 mt-4">
+							<button type="submit" class="btn btn-primary">Sign In</button>
+						</div>
+
+						<div class="text-center mt-3">
+							<small class="text-muted">No password required for this demo. Real authentication will be added later.</small>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script>
+		(function () {
+			var form = document.getElementById('loginForm');
+			var placeSelect = document.getElementById('placeSelect');
+			var roleSelect = document.getElementById('roleSelect');
+			var placeError = document.getElementById('placeError');
+			var roleError = document.getElementById('roleError');
+
+			// Role definitions for each place
+			var rolesByPlace = {
+				'RCB': [
+					{ value: 'SystemAdmin', text: 'System Admin' },
+					{ value: 'Supervisor', text: 'Supervisor' },
+					{ value: 'NormalUser', text: 'Normal User' }
+				],
+				'ApexBank': [
+					{ value: 'CustomerService', text: 'Apex Customer Service' },
+					{ value: 'Validator', text: 'Apex User (Validator)' },
+					{ value: 'Authorizer', text: 'Apex Authorizer' }
+				]
+			};
+
+			function showError(element) {
+				element.classList.remove('d-none');
+			}
+
+			function hideError(element) {
+				element.classList.add('d-none');
+			}
+
+			// Update role dropdown based on place selection
+			function updateRoleDropdown(place) {
+				roleSelect.innerHTML = '<option value="">-- Select Role --</option>';
+
+				if (place && rolesByPlace[place]) {
+					rolesByPlace[place].forEach(function(role) {
+						var option = document.createElement('option');
+						option.value = role.value;
+						option.textContent = role.text;
+						roleSelect.appendChild(option);
+					});
+				}
+			}
+
+			// Hide errors when user changes selection
+			placeSelect.addEventListener('change', function () {
+				hideError(placeError);
+				updateRoleDropdown(this.value);
+				roleSelect.value = '';
+			});
+
+			roleSelect.addEventListener('change', function () {
+				hideError(roleError);
+			});
+
+			form.addEventListener('submit', function (e) {
+				var place = placeSelect.value.trim();
+				var role = roleSelect.value.trim();
+				var valid = true;
+
+				if (!place) {
+					showError(placeError);
+					valid = false;
+				} else {
+					hideError(placeError);
+				}
+
+				if (!role) {
+					showError(roleError);
+					valid = false;
+				} else {
+					hideError(roleError);
+				}
+
+				if (!valid) {
+					e.preventDefault();
+					return;
+				}
+			});
+		})();
+	</script>
+}

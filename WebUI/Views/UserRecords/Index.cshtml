@@ -1,0 +1,33 @@
+﻿@using BusinessLogic;
+@inject IHttpContextAccessor HttpContextAccessor;
+@{
+	var loginUser = HttpContextAccessor.HttpContext?.Session?.GetObject<LoginUserDetails>("UserProfile");
+	var userSignedIn = loginUser?.MyProfile?.Id;
+}
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@{
+	ViewData["Title"] = "Authorize Users";
+}
+
+<div class="card">
+	<div class="card-header">
+		<h5>Authorize Users</h5>
+	</div>
+
+	<div class="card-body">
+		@await Html.PartialAsync("_Table")
+	</div>
+</div>
+
+<!-- Modal lives here -->
+@section Modals {
+	<div id="modalContainer"></div>
+}
+
+@section Scripts {
+	<script src="~/Content/view_js/UserRecords.js" asp-append-version="true"></script>
+	<script src="~/Content/assets/js/customSweetAlert.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,144 @@
+<div class="modal fade" id="authorizeCustomerRequestModal" tabindex="-1">
+	<div class="modal-dialog modal-lg modal-dialog-centered">
+		<div class="modal-content shadow-lg">
+			<div class="modal-header">
+				<h5 class="modal-title">Authorize Customer Request</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			</div>
+
+<div class="modal fade" id="declineCustomerRequestReasonModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">
+					<i class="feather-alert-circle text-danger me-2"></i>Decline Reason
+				</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<div class="mb-3">
+					<label class="form-label fw-semibold">Reason for decline</label>
+					<textarea id="declineCustomerRequestReasonText" class="form-control" rows="4" placeholder="Enter reason..." required></textarea>
+					<div class="invalid-feedback">Please provide a decline reason.</div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+				<button type="button" class="btn btn-danger" id="confirmDeclineCustomerRequestBtn">
+					<i class="feather-x me-2"></i>Confirm Decline
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+			<div class="modal-body">
+				<div class="user-review-container">
+					<div class="row">
+						<div class="col-md-6 mb-4">
+								<label class="form-label fw-semibold text-gray-600">Customer A/C</label>
+								<div class="input-group">
+									<span class="input-group-text bg-light">
+										<i class="feather-hash text-primary"></i>
+									</span>
+									<input type="text" class="form-control" id="req_accountNumber" readonly placeholder="Account number">
+								</div>
+							</div>
+
+							<div class="col-md-6 mb-4">
+								<label class="form-label fw-semibold text-gray-600">Account Name</label>
+								<div class="input-group">
+									<span class="input-group-text bg-light">
+										<i class="feather-user text-primary"></i>
+									</span>
+									<input type="text" class="form-control" id="req_accountName" readonly placeholder="Account name">
+								</div>
+							</div>
+
+							<div class="col-md-6 mb-4">
+								<label class="form-label fw-semibold text-gray-600">Book Type</label>
+								<div class="input-group">
+									<span class="input-group-text bg-light">
+										<i class="feather-book text-primary"></i>
+									</span>
+									<input type="text" class="form-control" id="req_bookType" readonly placeholder="Book type">
+								</div>
+							</div>
+
+							<div class="col-md-6 mb-4">
+								<label class="form-label fw-semibold text-gray-600">Number of Copies</label>
+								<div class="input-group">
+									<span class="input-group-text bg-light">
+										<i class="feather-copy text-primary"></i>
+									</span>
+									<input type="text" class="form-control" id="req_numberOfCopies" readonly placeholder="Number of copies">
+								</div>
+							</div>
+
+						<div class="col-md-6 mb-4">
+							<label class="form-label fw-semibold text-gray-600">Quantity</label>
+							<div class="input-group">
+								<span class="input-group-text bg-light">
+									<i class="feather-book text-primary"></i>
+								</span>
+								<input type="text" class="form-control" id="req_quantity" readonly placeholder="Quantity">
+							</div>
+						</div>
+
+							<div class="col-md-6 mb-4">
+								<label class="form-label fw-semibold text-gray-600">Account Type</label>
+								<div class="input-group">
+									<span class="input-group-text bg-light">
+										<i class="feather-briefcase text-primary"></i>
+									</span>
+									<input type="text" class="form-control" id="req_accountType" readonly placeholder="Account type">
+								</div>
+							</div>
+
+							<div class="col-md-6 mb-4">
+								<label class="form-label fw-semibold text-gray-600">Transaction Code</label>
+								<div class="input-group">
+									<span class="input-group-text bg-light">
+										<i class="feather-credit-card text-primary"></i>
+									</span>
+									<input type="text" class="form-control" id="req_transactionCode" readonly placeholder="Transaction code">
+								</div>
+							</div>
+
+							<div class="col-md-6 mb-4">
+								<label class="form-label fw-semibold text-gray-600">Account Branch</label>
+								<div class="input-group">
+									<span class="input-group-text bg-light">
+										<i class="feather-map-pin text-primary"></i>
+									</span>
+									<input type="text" class="form-control" id="req_accountBranch" readonly placeholder="Account branch">
+								</div>
+							</div>
+
+							<div class="col-md-6 mb-4">
+								<label class="form-label fw-semibold text-gray-600">Requesting Branch</label>
+								<div class="input-group">
+									<span class="input-group-text bg-light">
+										<i class="feather-git-branch text-primary"></i>
+									</span>
+									<input type="text" class="form-control" id="req_requestingBranch" readonly placeholder="Requesting branch">
+								</div>
+							</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="modal-footer border-top pt-3 d-flex justify-content-center gap-2">
+				<button type="button" class="btn btn-success px-4 py-2" id="approveCustomerRequestBtn" style="width: auto;">
+					<i class="feather-check me-2"></i>Approve
+				</button>
+				<button type="button" class="btn btn-outline-secondary px-4 py-2" data-bs-dismiss="modal" style="width: auto;">
+					<i class="feather-x me-2"></i>Cancel
+				</button>
+				<button type="button" class="btn btn-danger px-4 py-2" id="declineCustomerRequestBtn" style="width: auto;">
+					<i class="feather-x me-2"></i>Decline
+				</button>
+			</div>
+		</div>
+	</div>
+</div>

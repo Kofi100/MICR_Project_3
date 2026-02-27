@@ -1,0 +1,79 @@
+﻿@using BusinessLogic;
+@inject IHttpContextAccessor HttpContextAccessor;
+
+@{
+    ViewData["Title"] = "User Management";
+    var loginUser = HttpContextAccessor.HttpContext?.Session?.GetObject<LoginUserDetails>("UserProfile");
+    var userSignedIn = loginUser?.MyProfile?.Id;
+}
+
+@section PageHeader {
+    <div class="page-header">
+        <div class="page-header-left d-flex align-items-center">
+            <div class="page-header-title">
+                <h5 class="m-b-10">Settings</h5>
+            </div>
+            <ul class="breadcrumb">
+                <li class="breadcrumb-item"><a href="">Admin</a></li>
+                <li class="breadcrumb-item">User Management</li>
+            </ul>
+        </div>
+        <div class="page-header-right ms-auto">
+            <div class="page-header-right-items">
+                <div class="d-flex align-items-center gap-2 page-header-right-items-wrapper">
+                    <button type="button" class="btn btn-primary" id="btnAddNewUser">
+                        <i class="feather-plus me-2"></i>
+                        <span>Add New User</span>
+                    </button>
+                    <a asp-action="Index" asp-controller="Home" class="btn btn-light">
+                        <i class="feather-arrow-left me-2"></i>
+                        <span>Back to Dashboard</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="col-lg-12">
+    <div class="card stretch stretch-full">
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <h5 class="card-title">System Users</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table id="userListTable" class="table table-hover" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Full Name</th>
+                            <th>Username</th>
+                            <th>Bank</th>
+                            <th>Branch</th>
+                            <th>Email Address</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="empty-state">
+                            <td colspan="5" class="text-center py-4">
+                                <div class="text-muted">
+                                    <i class="feather-user-plus display-1"></i>
+                                    <p>No user records found. Add a new user above.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Modals {
+    <div id="modalContainer"></div>
+}
+
+@section Scripts {
+    <script src="~/Content/view_js/UserProfile.js" asp-append-version="true"> </script>
+    <script src="~/Content/assets/js/customSweetAlert.js" asp-append-version="true"></script>
+}
